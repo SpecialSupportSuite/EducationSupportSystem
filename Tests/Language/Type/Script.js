@@ -1,14 +1,9 @@
 function getCookie(name) {
-	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'))
+	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]*)'))
 	return cookie ? cookie[2]: null;
 }
-function setCookie(name, value='', expires=new Date(Date.now() + 365*24*60*60*1000)) {
+function setCookie(name, value='', expires=new Date(Date.now() + 31536000000)) {
 	document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`
-}
-function browseCookies() {
-	document.cookie.split('; ').forEach(function(cookie) {
-		console.log(cookie)
-	});
 }
 function deleteCookies() {
 	if (!document.cookie) return
@@ -24,7 +19,7 @@ document.getElementById('pasteLog').addEventListener('click', async function() {
 		logs.forEach(log => { text += '\n\n' + log});
 		await navigator.clipboard.writeText(text);
 		alert("The Logs Have Been Successfully Copied");
-	} else { alert("You Haven't Answered Any Questions Yet") }
+	} else {alert("You Haven't Answered Any Questions Yet")}
 })
 
 document.getElementById('reset').addEventListener('click', function() {
@@ -68,11 +63,9 @@ if (getCookie('questions') === null) {
 			setCookie('questions', parseInt(getCookie('questions')) + 1)
 			setCookie('question', '', new Date(0))
 			setCookie('answer', '', new Date(0))
-			if (q[0] === 'M') {
-				alert(`غلط!
+			if (q[0] === 'M') {alert(`غلط!
 الاجابة هى: ${m0}`)
-			} else {
-				alert(`غلط!
+			} else {alert(`غلط!
 الاجابة هى: ${f0}`)
 			}
 		}
@@ -83,11 +76,9 @@ if (getCookie('questions') === null) {
 			setCookie('correct', parseInt(getCookie('correct'))+1)
 		} else {
 			l.push(q.slice(2, q.indexOf('.')) + ': \u2067' + a[0] + '\u2069, \u2067' + a[1] + '\u2069 🔴')
-			if (q[0] === 'M') {
-				alert(`غلط!
+			if (q[0] === 'M') {alert(`غلط!
 الاجابة هى: ${m1}`)
-			} else {
-				alert(`غلط!
+			} else {alert(`غلط!
 الاجابة هى: ${f1}`)
 			}
 		}
@@ -99,20 +90,17 @@ if (getCookie('questions') === null) {
 
 let fileNames = []
 async function loadFileNames() {
-	const response = await fetch('../Images.json');
+	const response = await fetch('../Images/Images.json');
 	const data = await response.json();
-	if (m0 == 'مذكر') {
-		fileNames=data.heShe
-	} else {
-		fileNames=data.double
-	}
+	if (imgDir == 'HeShe') {fileNames=data.heShe}
+	else {fileNames=data.double}
 }
 const scoreEl = document.getElementById('score')
 scoreEl.innerHTML=`Questions: ${getCookie('questions')}<br>Correct: ${getCookie('correct')}`
 let el = document.getElementById('questionForm')
-let name=''
 
 loadFileNames().then(() => {
+	let name=''
 	if (JSON.parse(getCookie('usedNames')).length === fileNames.length) {
 		setCookie('lastUsedName', JSON.parse(getCookie('usedNames'))[fileNames.length-1])
 		setCookie('usedNames', JSON.stringify([]))
@@ -124,20 +112,15 @@ loadFileNames().then(() => {
 			const usedNames=JSON.parse(getCookie('usedNames'))
 			const lastUsedName = getCookie('lastUsedName')
 			if (lastUsedName === null){
-				while (usedNames.includes(name)) {
-					name = fileNames[Math.floor(Math.random() * fileNames.length)]
-				}
+				while (usedNames.includes(name)) {name = fileNames[Math.floor(Math.random() * fileNames.length)]}
 			} else { 
-				while (lastUsedName === name) {
-					name = fileNames[Math.floor(Math.random() * fileNames.length)]
-				}
-				setCookie('lastUsedNmae', '', new Date(0))
+				while (lastUsedName === name) {name = fileNames[Math.floor(Math.random() * fileNames.length)]}
+				setCookie('lastUsedName', '', new Date(0))
 			}
 			setCookie('question', `${name}`)
 			usedNames.push(name)
 			setCookie('usedNames', JSON.stringify(usedNames))
-		}
-		else { name = getCookie('question') }
+		} else {name = getCookie('question')}
 		if (Math.floor(Math.random() * 2) === 0) {
 			document.getElementById('typeOptions').innerHTML=`
 			<button>${m0}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -157,9 +140,7 @@ loadFileNames().then(() => {
 			if (answer) {
 				setCookie('answer', JSON.stringify([answer]))
 				location.reload()
-			} else {
-				alert('عليك أن تكتب')
-			}
+			} else {alert('عليك أن تكتب')}
 		})
 		document.addEventListener('keydown', function(e) { if (e.key === 'Enter') {
 			e.preventDefault()
@@ -167,9 +148,7 @@ loadFileNames().then(() => {
 			if (answer) {
 				setCookie('answer', JSON.stringify([answer]))
 				location.reload()
-			} else {
-				alert('عليك أن تكتب')
-			}
+			} else {alert('عليك أن تكتب')}
 		}})
 	} else {
 		name= getCookie('question')
@@ -194,9 +173,7 @@ loadFileNames().then(() => {
 				answer1.push(answer0)
 				setCookie('answer', JSON.stringify(answer1))
 				location.reload()
-			} else {
-				alert('عليك أن تكتب')
-			}
+			} else {alert('عليك أن تكتب')}
 		})
 		document.addEventListener('keydown', function(e) { if (e.key === 'Enter') {
 			e.preventDefault()
@@ -206,9 +183,7 @@ loadFileNames().then(() => {
 				answer1.push(answer0)
 				setCookie('answer', JSON.stringify(answer1))
 				location.reload()
-			} else {
-				alert('عليك أن تكتب')
-			}
+			} else {alert('عليك أن تكتب')}
 		}})
 	}
 

@@ -32,16 +32,11 @@ const d = {
 }
 
 function getCookie(name) {
-	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'))
+	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]*)'))
 	return cookie ? cookie[2]: null;
 }
-function setCookie(name, value='', expires=new Date(Date.now() + 365*24*60*60*1000)) {
+function setCookie(name, value='', expires=new Date(Date.now() + 31536000000)) {
 	document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`
-}
-function browseCookies() {
-	document.cookie.split('; ').forEach(function(cookie) {
-		console.log(cookie)
-	});
 }
 function deleteCookies() {
 	if (!document.cookie) return
@@ -57,14 +52,12 @@ document.getElementById('pasteLog').addEventListener('click', async function() {
 		logs.forEach(log => { text += '\n\n' + log});
 		await navigator.clipboard.writeText(text);
 		alert("The Logs Have Been Successfully Copied");
-	} else { alert("You Haven't Answered Any Questions Yet") }
+	} else {alert("You Haven't Answered Any Questions Yet")}
 })
 
 document.getElementById('reset').addEventListener('click', function() {
 	deleteCookies()
-	document.querySelectorAll('form').forEach(function(form) {
-		form.reset()
-	})
+	document.querySelectorAll('form').forEach(function(form) {form.reset()})
 	location.href='../'
 })
 
@@ -112,9 +105,7 @@ el.querySelector('form').addEventListener('submit', function(e) {
 	if (answer) {
 		setCookie('answer', answer)
 		location.reload()
-	} else {
-		alert('عليك أن تكتب')
-	}
+	} else {alert('عليك أن تكتب')}
 })
 document.addEventListener('keydown', function(e) {
 	if (e.key === 'Enter') {
@@ -123,9 +114,7 @@ document.addEventListener('keydown', function(e) {
 		if (answer) {
 			setCookie('answer', answer)
 			location.reload()
-		} else {
-			alert('عليك أن تكتب')
-		}
+		} else {alert('عليك أن تكتب')}
 	}
 })
 

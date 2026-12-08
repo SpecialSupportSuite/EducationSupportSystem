@@ -1,14 +1,9 @@
 function getCookie(name) {
-	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'))
+	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]*)'))
 	return cookie ? cookie[2]: null;
 }
-function setCookie(name, value='', expires=new Date(Date.now() + 365*24*60*60*1000)) {
+function setCookie(name, value='', expires=new Date(Date.now() + 31536000000)) {
 	document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`
-}
-function browseCookies() {
-	document.cookie.split('; ').forEach(function(cookie) {
-		console.log(cookie)
-	});
 }
 function deleteCookies() {
 	if (!document.cookie) return
@@ -24,14 +19,12 @@ document.getElementById('pasteLog').addEventListener('click', async function() {
 		logs.forEach(log => { text += '\n\n' + log});
 		await navigator.clipboard.writeText(text);
 		alert("The Logs Have Been Successfully Copied");
-	} else { alert("You Haven't Answered Any Questions Yet") }
+	} else {alert("You Haven't Answered Any Questions Yet")}
 })
 
 document.getElementById('reset').addEventListener('click', function() {
 	deleteCookies()
-	document.querySelectorAll('form').forEach(function(form) {
-		form.reset()
-	})
+	document.querySelectorAll('form').forEach(function(form) {form.reset()})
 	location.href='../'
 })
 
@@ -171,13 +164,13 @@ if (getCookie('display') === null) {
 				if (OP === '+') {
 					let l = Math.floor(Math.random() * 3) + 1
 					num0 = Array.from({ length: l }, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+1 : Math.floor(Math.random()*10));
-					num0.forEach((n, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(9-n))+1) : num1.push(Math.floor(Math.random()*(10-n))));
+					num0.forEach((num, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(9-num))+1) : num1.push(Math.floor(Math.random()*(10-num))));
 					num0 = num0.join('')
 					num1 = num1.join('')
 				} else if (OP === '-') {
 					let l = Math.floor(Math.random() * 3) + 1
 					num0 = Array.from({ length: l }, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+2 : Math.floor(Math.random()*10));
-					num0.forEach((n, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(n-1))+1) : num1.push(Math.floor(Math.random()*(n+1))));
+					num0.forEach((num, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(num-1))+1) : num1.push(Math.floor(Math.random()*(num+1))));
 					num0 = num0.join('')
 					num1 = num1.join('')
 				} else {
@@ -202,9 +195,7 @@ if (getCookie('display') === null) {
 				if (answer) {
 					setCookie('answer', answer)
 					location.reload()
-				} else {
-					alert('عليك أن تكتب')
-				}
+				} else {alert('عليك أن تكتب')}
 			})
 			document.addEventListener('keydown', function(e) {
 				if (e.key === 'Enter') {
@@ -213,9 +204,7 @@ if (getCookie('display') === null) {
 					if (answer) {
 						setCookie('answer', answer)
 						location.reload()
-					} else {
-						alert('عليك أن تكتب')
-					}
+					} else {alert('عليك أن تكتب')}
 				}
 			})
 		}
