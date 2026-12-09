@@ -13,10 +13,14 @@ function deleteCookies() {
 }
 
 document.getElementById('pasteLog').addEventListener('click', async function() {
-	let text = 'Date: '+ new Date(Date.now()).toLocaleString()
+	let text = 'Date: '+ new Date().toLocaleDateString('en-GB')
+	text += `\n\nQuestions Solved: ${parseInt(getCookie('questions'))}`
+	text += `\n\nCorrect Answers: ${parseInt(getCookie('correct'))}\n\nDuration: `
+	let Duration = (Date.now() - parseInt(getCookie('startDate'))) / 60000
+	text += `${Duration.toFixed(1)} minutes\n\nFull Answers:`
 	const logs = JSON.parse(getCookie('log'))
 	if (logs.length != 0) {
-		logs.forEach(log => { text += '\n\n' + log});
+		logs.forEach(log => {text += '\n\n    ' + log});
 		await navigator.clipboard.writeText(text);
 		alert("The Logs Have Been Successfully Copied");
 	} else {alert("You Haven't Answered Any Questions Yet")}
@@ -56,8 +60,8 @@ if (getCookie('questions') === null) {
 	const q = getCookie('question')
 	const a = JSON.parse(getCookie('answer'))
 	const l = JSON.parse(getCookie('log'))
-	if (JSON.parse(getCookie('answer')).length === 1) {
-		if ((q[0] === 'M' && a[0] === f0) || (q[0] === 'F' && a[0] === m0)) {
+	if (a.length === 1) {
+		if ((q[0] === 'M' && a[0] !== m0) || (q[0] === 'F' && a[0] !== f0)) {
 			l.push(q.slice(2, q.indexOf('.')) + ': ' + a[0] + ' 🔴')
 			setCookie('log', JSON.stringify(l))
 			setCookie('questions', parseInt(getCookie('questions')) + 1)
@@ -101,22 +105,15 @@ let el = document.getElementById('questionForm')
 
 loadFileNames().then(() => {
 	let name=''
-	if (JSON.parse(getCookie('usedNames')).length === fileNames.length) {
-		setCookie('lastUsedName', JSON.parse(getCookie('usedNames'))[fileNames.length-1])
-		setCookie('usedNames', JSON.stringify([]))
-	}
-
 	if (getCookie('answer') === null) {
 		if (getCookie('question') === null) {
 			name = fileNames[Math.floor(Math.random() * fileNames.length)]
-			const usedNames=JSON.parse(getCookie('usedNames'))
-			const lastUsedName = getCookie('lastUsedName')
-			if (lastUsedName === null){
+			let usedNames=JSON.parse(getCookie('usedNames'))
+			if (usedNames.length === fileNames.length) {
+				usedNames.splice(0, usedNames.length-1);
 				while (usedNames.includes(name)) {name = fileNames[Math.floor(Math.random() * fileNames.length)]}
-			} else { 
-				while (lastUsedName === name) {name = fileNames[Math.floor(Math.random() * fileNames.length)]}
-				setCookie('lastUsedName', '', new Date(0))
-			}
+				usedNames = []
+			} else {while (usedNames.includes(name)) {name = fileNames[Math.floor(Math.random() * fileNames.length)]}}
 			setCookie('question', `${name}`)
 			usedNames.push(name)
 			setCookie('usedNames', JSON.stringify(usedNames))
@@ -125,13 +122,13 @@ loadFileNames().then(() => {
 			document.getElementById('typeOptions').innerHTML=`
 			<button>${m0}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 			<button>${f0}</button><br><br>
-			<img src='../Images/${imgDir}/${name}' style='width: 50%; max-height: 450px; object-fit: contain;'>
+			<img src='../Images/${imgDir}/${name}' style='width: 100%; max-height: 600px; object-fit: contain;'>
 			`
 		} else {
 			document.getElementById('typeOptions').innerHTML=`
 			<button>${f0}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 			<button>${m0}</button><br><br>
-			<img src='../Images/${imgDir}/${name}' style='width: 50%; max-height: 450px; object-fit: contain;'>
+			<img src='../Images/${imgDir}/${name}' style='width: 100%; max-height: 600px; object-fit: contain;'>
 			`
 		}
 		el.querySelector('form').addEventListener('submit', function(e) {
@@ -156,13 +153,13 @@ loadFileNames().then(() => {
 			document.getElementById('typeOptions').innerHTML=`
 			<button>${m1}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 			<button>${f1}</button><br><br>
-			<img src='../Images/${imgDir}/${name}' style='width: 50%; max-height: 450px; object-fit: contain;'>
+			<img src='../Images/${imgDir}/${name}' style='width: 100%; max-height: 600px; object-fit: contain;'>
 			`
 		} else {
 			document.getElementById('typeOptions').innerHTML=`
 			<button>${f1}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 			<button>${m1}</button><br><br>
-			<img src='../Images/${imgDir}/${name}' style='width: 50%; max-height: 450px; object-fit: contain;'>
+			<img src='../Images/${imgDir}/${name}' style='width: 100%; max-height: 600px; object-fit: contain;'>
 			`
 		}
 		el.querySelector('form').addEventListener('submit', function(e) {

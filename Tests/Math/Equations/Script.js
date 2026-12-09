@@ -13,10 +13,14 @@ function deleteCookies() {
 }
 
 document.getElementById('pasteLog').addEventListener('click', async function() {
-	let text = 'Date: '+ new Date(Date.now()).toLocaleString()
+	let text = 'Date: '+ new Date().toLocaleDateString('en-GB')
+	text += `\n\nQuestions Solved: ${parseInt(getCookie('questions'))}`
+	text += `\n\nCorrect Answers: ${parseInt(getCookie('correct'))}\n\nDuration: `
+	let Duration = (Date.now() - parseInt(getCookie('startDate'))) / 60000
+	text += `${Duration.toFixed(1)} minutes\n\nFull Answers:`
 	const logs = JSON.parse(getCookie('log'))
 	if (logs.length != 0) {
-		logs.forEach(log => { text += '\n\n' + log});
+		logs.forEach(log => {text += '\n\n    ' + log});
 		await navigator.clipboard.writeText(text);
 		alert("The Logs Have Been Successfully Copied");
 	} else {alert("You Haven't Answered Any Questions Yet")}
@@ -33,6 +37,7 @@ if (getCookie('questions') === null) {
 	setCookie('questions', 0)
 	setCookie('correct', 0)
 	setCookie('log', '[]')
+	setCookie('startDate', Date.now())
 } else if (getCookie('answer') !== null) {
 	setCookie('questions', parseInt(getCookie('questions'))+1)
 	let q = JSON.parse(getCookie('question'))
@@ -155,11 +160,11 @@ if (getCookie('display') === null) {
 			})
 		} else {
 			el=document.getElementById('questionForm')
-			let OP=''
-			let num0=[]
-			let num1=[]
 			let q = []
 			if (getCookie('question') === null) {
+				let OP=''
+				let num0=[]
+				let num1=[]
 				OP=JSON.parse(getCookie('OPs'))[Math.floor(Math.random() * JSON.parse(getCookie('OPs')).length)]
 				if (OP === '+') {
 					let l = Math.floor(Math.random() * 3) + 1
@@ -179,14 +184,11 @@ if (getCookie('display') === null) {
 				}
 				q = [num0, OP, num1]
 				setCookie('question', JSON.stringify(q))
-			} else {
-				q = JSON.parse(getCookie('question'))
-			}
-			if (getCookie('display') == 'H') {
-				document.getElementById('question').innerHTML=`${q[0]+q[1]+q[2]}`
-			} else {
-				document.getElementById('question').innerHTML=`${q[0]+'<br>'+'&nbsp;'.repeat(q[0].length*2+1)+q[1]+'<br>'+q[2]}`
-			}
+			} else {q = JSON.parse(getCookie('question'))}
+
+			if (getCookie('display') == 'H') {document.getElementById('question').innerHTML=`${q[0]+q[1]+q[2]}`}
+			else {document.getElementById('question').innerHTML=`${q[0]+'<br>'+'&nbsp;'.repeat(q[0].length*2+1)+q[1]+'<br>'+q[2]}`}
+
 			el.style.display='block'
 			answerEl.focus();
 			el.querySelector('form').addEventListener('submit', function(e) {
