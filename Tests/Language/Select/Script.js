@@ -83,10 +83,10 @@ if (getCookie('questions') === null) {
 	} else {
 		setCookie('questions', parseInt(getCookie('questions'))+1)
 		if ((q[0] === 'M' && a[1] === m1) || (q[0] === 'F' && a[1] === f1)) {
-			l.push(`🟢 ${q.slice(2, q.indexOf('.'))}: \u2067${a[0]}\u2069, \u2067${a[1]}\u2069`)
+			l.push(`🟢 ${q.slice(2, q.indexOf('.'))}: ${a[1]} - ${a[0]}`)
 			setCookie('correct', parseInt(getCookie('correct'))+1)
 		} else {
-			l.push(`🔴 ${q.slice(2, q.indexOf('.'))}: \u2067${a[0]}\u2069, \u2067${a[1]}\u2069`)
+			l.push(`🔴 ${q.slice(2, q.indexOf('.'))}: ${a[1]} - ${a[0]}`)
 			if (q[0] === 'M') {alert(`غلط!
 الاجابة هى: ${m1}`)
 			} else {alert(`غلط!
