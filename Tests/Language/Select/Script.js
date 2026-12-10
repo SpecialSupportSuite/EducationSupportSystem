@@ -45,13 +45,13 @@ document.getElementById('reset').addEventListener('click', function() {
 let m0 = null; let f0 = null; let m1 = null; let f1 = null; let imgDir = null
 if (document.cookie.match(new RegExp('(^| )langMode=([^;]+)'))[2] == 'heShe') {
 	m0 = 'مذكر'
-	f0 = 'مونث'
+	f0 = 'مؤَنث'
 	m1 = 'هذا'
 	f1 = 'هذه'
 	imgDir = 'HeShe'}
 else {
 	m0 = 'مثنى مذكر'
-	f0 = 'مثنى مونث'
+	f0 = 'مثنى مؤَنث'
 	m1 = 'هذان'
 	f1 = 'هاتان'
 	imgDir = 'Double'}
