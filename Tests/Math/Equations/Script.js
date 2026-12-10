@@ -76,7 +76,7 @@ if (getCookie('questions') === null) {
 	else {
 		l.push(`🔴 ${q} = ${a}`)
 		alert(`غلط!
-الاجابة هى: \u202A${q} = ${eval(q)}\u202C`)
+الاجابة هى: ${eval(q)} = ${q}`)
 	}
 	setCookie('log', JSON.stringify(l))
 	setCookie('question', '', new Date(0))
