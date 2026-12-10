@@ -48,9 +48,9 @@ if (getCookie('questions') === null) {
 } else if (getCookie('answer') !== null) {
 	setCookie('questions', parseInt(getCookie('questions'))+1)
 	const q = JSON.parse(getCookie('question'))
-	const a = parseInt(getCookie('answer'))
+	const a = getCookie('answer')
 	const l = JSON.parse(getCookie('log'))
-	if (a === q[0])
+	if (a == q[0])
 	{
 		l.push(`🟢 ${q[0]} × ${q[1]} = ${q[1]} × ${a}`)
 		setCookie('correct', parseInt(getCookie('correct'))+1)
