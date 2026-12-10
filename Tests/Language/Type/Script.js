@@ -13,14 +13,21 @@ function deleteCookies() {
 }
 
 document.getElementById('pasteLog').addEventListener('click', async function() {
-	let text = 'Date: '+ new Date().toLocaleDateString('en-GB')
-	text += `\n\nQuestions Solved: ${parseInt(getCookie('questions'))}`
-	text += `\n\nCorrect Answers: ${parseInt(getCookie('correct'))}\n\nDuration: `
-	let Duration = (Date.now() - parseInt(getCookie('startDate'))) / 60000
-	text += `${Duration.toFixed(1)} minutes\n\nFull Answers:`
+	let text = `Date: ${new Date().toLocaleDateString('en-GB')}
+
+Duration: ${((Date.now()-parseInt(getCookie('startDate')))/60000).toFixed(1)} minutes
+
+Questions Solved: ${parseInt(getCookie('questions'))}
+
+Correct Answers: ${parseInt(getCookie('correct'))}
+
+Score: ${(parseInt(getCookie('correct'))/parseInt(getCookie('questions'))*100).toFixed(2)}%
+
+Full Answers:`
 	const logs = JSON.parse(getCookie('log'))
 	if (logs.length != 0) {
 		logs.forEach(log => {text += '\n\n    ' + log});
+		text += '\n------------------------------'
 		await navigator.clipboard.writeText(text);
 		alert("The Logs Have Been Successfully Copied");
 	} else {alert("You Haven't Answered Any Questions Yet")}
@@ -41,14 +48,13 @@ if (document.cookie.match(new RegExp('(^| )langMode=([^;]+)'))[2] == 'heShe') {
 	f0 = 'مونث'
 	m1 = 'هذا'
 	f1 = 'هذه'
-	imgDir = 'HeShe'
-} else {
+	imgDir = 'HeShe'}
+else {
 	m0 = 'مثنى مذكر'
 	f0 = 'مثنى مونث'
 	m1 = 'هذان'
 	f1 = 'هاتان'
-	imgDir = 'Double'
-}
+	imgDir = 'Double'}
 
 if (getCookie('questions') === null) {
 	deleteCookies()
@@ -56,13 +62,14 @@ if (getCookie('questions') === null) {
 	setCookie('correct', '0')
 	setCookie('usedNames', JSON.stringify([]))
 	setCookie('log', '[]')
+	setCookie('startDate', Date.now())
 } else if (getCookie('answer') !== null) {
 	const q = getCookie('question')
 	const a = JSON.parse(getCookie('answer'))
 	const l = JSON.parse(getCookie('log'))
 	if (a.length === 1) {
 		if ((q[0] === 'M' && a[0] !== m0) || (q[0] === 'F' && a[0] !== f0)) {
-			l.push(q.slice(2, q.indexOf('.')) + ': ' + a[0] + ' 🔴')
+			l.push(`🔴 ${q.slice(2, q.indexOf('.'))}: ${a[0]}`)
 			setCookie('log', JSON.stringify(l))
 			setCookie('questions', parseInt(getCookie('questions')) + 1)
 			setCookie('question', '', new Date(0))
@@ -76,10 +83,10 @@ if (getCookie('questions') === null) {
 	} else {
 		setCookie('questions', parseInt(getCookie('questions'))+1)
 		if ((q[0] === 'M' && a[1] === m1) || (q[0] === 'F' && a[1] === f1)) {
-			l.push(q.slice(2, q.indexOf('.')) + ': \u2067' + a[0] + '\u2069, \u2067' + a[1] + '\u2069 🟢')
+			l.push(`🟢 ${q.slice(2, q.indexOf('.'))}: \u2067${a[0]}\u2069, \u2067${a[1]}\u2069`)
 			setCookie('correct', parseInt(getCookie('correct'))+1)
 		} else {
-			l.push(q.slice(2, q.indexOf('.')) + ': \u2067' + a[0] + '\u2069, \u2067' + a[1] + '\u2069 🔴')
+			l.push(`🔴 ${q.slice(2, q.indexOf('.'))}: \u2067${a[0]}\u2069, \u2067${a[1]}\u2069`)
 			if (q[0] === 'M') {alert(`غلط!
 الاجابة هى: ${m1}`)
 			} else {alert(`غلط!

@@ -13,14 +13,21 @@ function deleteCookies() {
 }
 
 document.getElementById('pasteLog').addEventListener('click', async function() {
-	let text = 'Date: '+ new Date().toLocaleDateString('en-GB')
-	text += `\n\nQuestions Solved: ${parseInt(getCookie('questions'))}`
-	text += `\n\nCorrect Answers: ${parseInt(getCookie('correct'))}\n\nDuration: `
-	let Duration = (Date.now() - parseInt(getCookie('startDate'))) / 60000
-	text += `${Duration.toFixed(1)} minutes\n\nFull Answers:`
+	let text = `Date: ${new Date().toLocaleDateString('en-GB')}
+
+Duration: ${((Date.now()-parseInt(getCookie('startDate')))/60000).toFixed(1)} minutes
+
+Questions Solved: ${parseInt(getCookie('questions'))}
+
+Correct Answers: ${parseInt(getCookie('correct'))}
+
+Score: ${(parseInt(getCookie('correct'))/parseInt(getCookie('questions'))*100).toFixed(2)}%
+
+Full Answers:`
 	const logs = JSON.parse(getCookie('log'))
 	if (logs.length != 0) {
 		logs.forEach(log => {text += '\n\n    ' + log});
+		text += '\n------------------------------'
 		await navigator.clipboard.writeText(text);
 		alert("The Logs Have Been Successfully Copied");
 	} else {alert("You Haven't Answered Any Questions Yet")}
@@ -63,11 +70,11 @@ if (getCookie('questions') === null) {
 	const l = JSON.parse(getCookie('log'))
 	if (a == eval(q))
 	{
-		l.push(q + ' = ' + a + ' 🟢')
+		l.push(`🟢 ${q} = ${a}`)
 		setCookie('correct', parseInt(getCookie('correct'))+1)
 	}
 	else {
-		l.push(q + ' = ' + a + ' 🔴')
+		l.push(`🔴 ${q} = ${a}`)
 		alert(`غلط!
 الاجابة هى: \u202A${q} = ${eval(q)}\u202C`)
 	}
@@ -214,9 +221,7 @@ if (getCookie('display') === null) {
 }
 
 window.addEventListener('load', function() {
-	document.querySelectorAll('input[type=submit]').forEach(function(button) {
-		button.disabled=false;
-	});
+	document.querySelectorAll('input[type=submit]').forEach(function(button) {button.disabled=false;});
 });
 
 answerEl.addEventListener('beforeinput', (e) => {
