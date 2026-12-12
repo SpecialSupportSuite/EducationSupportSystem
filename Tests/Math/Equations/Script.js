@@ -51,15 +51,11 @@ if (getCookie('questions') === null) {
 	if (q[1] == '×') { 
 		let multiplyNum0=parseInt(getCookie('multiplyNum0'))
 		let multiplyNum1=parseInt(getCookie('multiplyNum1'))
-		if (multiplyNum1 < 9) {
-			multiplyNum1+=1
-		} else {
+		if (multiplyNum1 < 10) {multiplyNum1+=1}
+		else {
 			multiplyNum1=0
-			if (multiplyNum0 < getCookie('multiplyEnd')) {
-				multiplyNum0 += 1
-			} else {
-				multiplyNum0=getCookie('multiplyBegin')
-			}
+			if (multiplyNum0 < getCookie('multiplyEnd')) {multiplyNum0 += 1}
+			else {multiplyNum0=getCookie('multiplyBegin')}
 		}
 		setCookie('multiplyNum0', multiplyNum0)
 		setCookie('multiplyNum1', multiplyNum1)
@@ -175,13 +171,13 @@ if (getCookie('display') === null) {
 				OP=JSON.parse(getCookie('OPs'))[Math.floor(Math.random() * JSON.parse(getCookie('OPs')).length)]
 				if (OP === '+') {
 					let l = Math.floor(Math.random() * 3) + 1
-					num0 = Array.from({ length: l }, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+1 : Math.floor(Math.random()*10));
+					num0 = Array.from({length: l}, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+1 : Math.floor(Math.random()*10));
 					num0.forEach((num, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(9-num))+1) : num1.push(Math.floor(Math.random()*(10-num))));
 					num0 = num0.join('')
 					num1 = num1.join('')
 				} else if (OP === '-') {
 					let l = Math.floor(Math.random() * 3) + 1
-					num0 = Array.from({ length: l }, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+2 : Math.floor(Math.random()*10));
+					num0 = Array.from({length: l}, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+2 : Math.floor(Math.random()*10));
 					num0.forEach((num, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(num-1))+1) : num1.push(Math.floor(Math.random()*(num+1))));
 					num0 = num0.join('')
 					num1 = num1.join('')
