@@ -67,7 +67,6 @@ else {
 	word11 = 'هذه'
 	letter1 = 'N'
 	imgDir = 'Multiple'}
-console.log(word00, word01, letter0, word10, word11, letter1, imgDir)
 
 if (getCookie('questions') === null) {
 	deleteCookies()

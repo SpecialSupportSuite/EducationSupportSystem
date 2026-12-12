@@ -115,9 +115,7 @@ let fileNames = []
 async function loadFileNames() {
 	const response = await fetch('../Images/Images.json');
 	const data = await response.json();
-	console.log(imgDir)
 	fileNames=data[imgDir]
-	console.log(fileNames)
 }
 const scoreEl = document.getElementById('score')
 scoreEl.innerHTML=`Questions: ${getCookie('questions')}<br>Correct: ${getCookie('correct')}`
