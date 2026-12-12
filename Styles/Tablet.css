@@ -103,3 +103,9 @@ p.video {
 #question {
 	line-height: 0.8;
 }
+
+.op {
+	display: inline-block;
+	width: 30px;
+	text-align: center;
+}

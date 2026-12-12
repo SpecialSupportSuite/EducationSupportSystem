@@ -24,13 +24,21 @@
 		</div>
 
 		<div id='chooseOP'>
-			<b>اختر العملية(ات)</b><br>
 			<form>
-				<input type=checkbox name=OPs[] value='+'>+<br>
-				<input type=checkbox name=OPs[] value='-'>&nbsp;-<br>
-				<input type=checkbox name=OPs[] value='×'>×<br><br>
-				<input type='submit' disabled value='Ok'>
-			</form>
+			<label><input type="checkbox" name="OPs[]" value="+">
+				<span class="op">+</span>
+			</label><br>
+
+			<label><input type="checkbox" name="OPs[]" value="-">
+				<span class="op">−</span>
+			</label><br>
+
+			<label><input type="checkbox" name="OPs[]" value="×">
+				<span class="op">×</span>
+			</label><br><br>
+
+			<input type="submit" disabled value="Ok">
+		</form>
 		</div>
 
 		<div id='setMultiplication'>
