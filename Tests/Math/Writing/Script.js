@@ -106,7 +106,13 @@ let nums = Object.keys(d);
 let el=document.getElementById('questionForm')
 el.style.display='block'
 
-if (getCookie('question') === null) {setCookie('question', `${nums[Math.floor(Math.random()*nums.length)]}`)}
+if (getCookie('question') === null) {
+	let num = Math.floor(Math.random()*4)+1
+	if (num === 1) {num =Math.floor(Math.random()*10)}
+	else if (num === 3) {num =Math.floor(Math.random()*9)+10}
+	else {num =Math.floor(Math.random()*9)+19}
+	setCookie('question', `${nums[num]}`)
+}
 document.getElementById('question').textContent=`${getCookie('question')}`
 
 el.querySelector('form').addEventListener('submit', function(e) {
