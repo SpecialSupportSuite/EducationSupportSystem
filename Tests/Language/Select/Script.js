@@ -42,19 +42,31 @@ document.getElementById('reset').addEventListener('click', function() {
 	location.href='../'
 })
 
-let m0 = null; let f0 = null; let m1 = null; let f1 = null; let imgDir = null
+let word00; let word01; let letter0; let word10; let word11; let letter1; let imgDir
 if (document.cookie.match(new RegExp('(^| )langMode=([^;]+)'))[2] == 'heShe') {
-	m0 = 'مذكر'
-	f0 = 'مؤَنث'
-	m1 = 'هذا'
-	f1 = 'هذه'
+	word00 = 'مذكر'
+	word01 = 'هذا'
+	letter0 = 'M'
+	word10 = 'مؤنث'
+	word11 = 'هذه'
+	letter1 = 'F'
 	imgDir = 'HeShe'}
-else {
-	m0 = 'مثنى مذكر'
-	f0 = 'مثنى مؤَنث'
-	m1 = 'هذان'
-	f1 = 'هاتان'
+else if (document.cookie.match(new RegExp('(^| )langMode=([^;]+)'))[2] == 'double'){
+	word00 = 'مثنى مذكر'
+	word01 = 'هذان'
+	letter0 = 'M'
+	word10 = 'مثنى مؤنث'
+	word11 = 'هاتان'
+	letter1 = 'F'
 	imgDir = 'Double'}
+else {
+	word00 = 'عاقل'
+	word01 = 'هولاء'
+	letter0 = 'S'
+	word10 = 'غير عاقل'
+	word11 = 'هذه'
+	letter1 = 'N'
+	imgDir = 'Multiple'}
 
 if (getCookie('questions') === null) {
 	deleteCookies()
@@ -68,29 +80,29 @@ if (getCookie('questions') === null) {
 	const a = JSON.parse(getCookie('answer'))
 	const l = JSON.parse(getCookie('log'))
 	if (a.length === 1) {
-		if ((q[0] === 'M' && a[0] === f0) || (q[0] === 'F' && a[0] === m0)) {
+		if ((q[0] === letter0 && a[0] === word10) || (q[0] === letter1 && a[0] === word00)) {
 			l.push(`🔴 ${q.slice(2, q.indexOf('.'))}: ${a[0]}`)
 			setCookie('log', JSON.stringify(l))
 			setCookie('questions', parseInt(getCookie('questions')) + 1)
 			setCookie('question', '', new Date(0))
 			setCookie('answer', '', new Date(0))
-			if (q[0] === 'M') {alert(`غلط!
-الاجابة هى: ${m0}`)
+			if (q[0] === letter0) {alert(`غلط!
+الاجابة هى: ${word00}`)
 			} else {alert(`غلط!
-الاجابة هى: ${f0}`)
+الاجابة هى: ${word10}`)
 			}
 		}
 	} else {
 		setCookie('questions', parseInt(getCookie('questions'))+1)
-		if ((q[0] === 'M' && a[1] === m1) || (q[0] === 'F' && a[1] === f1)) {
+		if ((q[0] === letter0 && a[1] === word01) || (q[0] === letter1 && a[1] === word11)) {
 			l.push(`🟢 ${q.slice(2, q.indexOf('.'))}: ${a[1]} - ${a[0]}`)
 			setCookie('correct', parseInt(getCookie('correct'))+1)
 		} else {
 			l.push(`🔴 ${q.slice(2, q.indexOf('.'))}: ${a[1]} - ${a[0]}`)
-			if (q[0] === 'M') {alert(`غلط!
-الاجابة هى: ${m1}`)
+			if (q[0] === letter0) {alert(`غلط!
+الاجابة هى: ${word01}`)
 			} else {alert(`غلط!
-الاجابة هى: ${f1}`)
+الاجابة هى: ${word11}`)
 			}
 		}
 		setCookie('log', JSON.stringify(l))
@@ -103,8 +115,9 @@ let fileNames = []
 async function loadFileNames() {
 	const response = await fetch('../Images/Images.json');
 	const data = await response.json();
-	if (imgDir == 'HeShe') {fileNames=data.heShe}
-	else {fileNames=data.double}
+	console.log(imgDir)
+	fileNames=data[imgDir]
+	console.log(fileNames)
 }
 const scoreEl = document.getElementById('score')
 scoreEl.innerHTML=`Questions: ${getCookie('questions')}<br>Correct: ${getCookie('correct')}`
@@ -128,16 +141,16 @@ loadFileNames().then(() => {
 		if (Math.floor(Math.random() * 2) === 0) {
 			el.innerHTML=`
 			<form>
-				<input type='submit' disabled value='${m0}'/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-				<input type='submit' disabled value='${f0}'/><br>
+				<input type='submit' disabled value='${word00}'/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<input type='submit' disabled value='${word10}'/><br>
 			</form><br>
 			<img src='../Images/${imgDir}/${name}' style='width: 100%; max-height: 600px; object-fit: contain;'>
 			`
 		} else {
 			el.innerHTML=`
 			<form>
-				<input type='submit' disabled value='${f0}'/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-				<input type='submit' disabled value='${m0}'/><br>
+				<input type='submit' disabled value='${word10}'/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<input type='submit' disabled value='${word00}'/><br>
 			</form><br>
 			<img src='../Images/${imgDir}/${name}' style='width: 100%; max-height: 600px; object-fit: contain;'>
 			`
@@ -153,16 +166,16 @@ loadFileNames().then(() => {
 		if (Math.floor(Math.random() * 2) === 0) {
 			el.innerHTML=`
 			<form>
-				<input type='submit' disabled value='${m1}'/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-				<input type='submit' disabled value='${f1}'/><br>
+				<input type='submit' disabled value='${word01}'/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<input type='submit' disabled value='${word11}'/><br>
 			</form><br>
 			<img src='../Images/${imgDir}/${name}' style='width: 100%; max-height: 600px; object-fit: contain;'>
 			`
 		} else {
 			el.innerHTML=`
 			<form>
-				<input type='submit' disabled value='${f1}'/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-				<input type='submit' disabled value='${m1}'/><br>
+				<input type='submit' disabled value='${word11}'/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<input type='submit' disabled value='${word01}'/><br>
 			</form><br>
 			<img src='../Images/${imgDir}/${name}' style='width: 100%; max-height: 600px; object-fit: contain;'>
 			`

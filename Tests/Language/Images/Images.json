@@ -1,5 +1,5 @@
 {
-	"heShe": [
+	"HeShe": [
 		"F-Airplane.jpeg",
 		"F-Ball.png",
 		"F-Birds.jpg",
@@ -38,7 +38,7 @@
 		"M-Sheep.jpg",
 		"M-Whale.jpg"
 	],
-	"double": [
+	"Double": [
 		"F-Airplane.jpg",
 		"F-Ball.jpg",
 		"F-Butterfly.jpg",
@@ -70,5 +70,16 @@
 		"M-Sheep.jpg",
 		"M-Whale.jpg"
 	],
-	"multiple": []
+	"Multiple": [
+		"N-Airplanes.jpg",
+		"N-Balls.jpg",
+		"N-Birds.jpg",
+		"N-Computers.jpg",
+		"N-Cars.jpg",
+		"S-Engineers.jpg",
+		"S-Doctors.jpg",
+		"S-Boys.jpg",
+		"S-Girls.jpeg",
+		"S-People.jpg"
+	]
 }
