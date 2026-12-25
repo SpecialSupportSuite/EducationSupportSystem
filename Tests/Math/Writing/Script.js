@@ -76,6 +76,7 @@ if (getCookie('questions') === null) {
 	deleteCookies()
 	setCookie('questions', 0)
 	setCookie('correct', 0)
+	setCookie('usedNums', JSON.stringify([]))
 	setCookie('log', '[]')
 	setCookie('startDate', Date.now())
 } else if (getCookie('answer') !== null) {
@@ -111,7 +112,25 @@ if (getCookie('question') === null) {
 	if (num === 1) {num =Math.floor(Math.random()*10)}
 	else if (num === 3) {num =Math.floor(Math.random()*9)+10}
 	else {num =Math.floor(Math.random()*9)+19}
+	let usedNums = JSON.parse(getCookie('usedNums'))
+	if (usedNums.length === nums.length) {
+		usedNums.splice(0, usedNums.length-1);
+		while (usedNums.includes(num)) {
+			let num = Math.floor(Math.random()*4)+1
+			if (num === 1) {num =Math.floor(Math.random()*10)}
+			else if (num === 3) {num =Math.floor(Math.random()*9)+10}
+			else {num =Math.floor(Math.random()*9)+19}
+		}
+		usedNums = []
+	} else {while (usedNums.includes(num)) {
+		let num = Math.floor(Math.random()*4)+1
+		if (num === 1) {num =Math.floor(Math.random()*10)}
+		else if (num === 3) {num =Math.floor(Math.random()*9)+10}
+		else {num =Math.floor(Math.random()*9)+19}
+	}}
 	setCookie('question', `${nums[num]}`)
+	usedNums.push(num)
+	setCookie('usedNums', JSON.stringify(usedNums))
 }
 document.getElementById('question').textContent=`${getCookie('question')}`
 

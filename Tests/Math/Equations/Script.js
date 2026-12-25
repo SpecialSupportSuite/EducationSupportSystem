@@ -60,8 +60,8 @@ if (getCookie('questions') === null) {
 		setCookie('multiplyNum0', multiplyNum0)
 		setCookie('multiplyNum1', multiplyNum1)
 		q[1] = '*'
-	}
-	q = q[0] + ' ' + q[1] + ' ' + q [2]
+	} else {setCookie('previousQuestion', getCookie('question'))}
+	q = q[0]+q[1]+q[2]
 	const a = getCookie('answer')
 	const l = JSON.parse(getCookie('log'))
 	if (a == eval(q))
@@ -175,12 +175,26 @@ if (getCookie('display') === null) {
 					num0.forEach((num, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(9-num))+1) : num1.push(Math.floor(Math.random()*(10-num))));
 					num0 = num0.join('')
 					num1 = num1.join('')
+					while (JSON.parse(getCookie('previousQuestion')) == [num0, OP, num1]) {
+						let l = Math.floor(Math.random() * 3) + 1
+						num0 = Array.from({length: l}, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+1 : Math.floor(Math.random()*10));
+						num0.forEach((num, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(9-num))+1) : num1.push(Math.floor(Math.random()*(10-num))));
+						num0 = num0.join('')
+						num1 = num1.join('')
+					}
 				} else if (OP === '-') {
 					let l = Math.floor(Math.random() * 3) + 1
 					num0 = Array.from({length: l}, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+2 : Math.floor(Math.random()*10));
 					num0.forEach((num, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(num-1))+1) : num1.push(Math.floor(Math.random()*(num+1))));
 					num0 = num0.join('')
 					num1 = num1.join('')
+					while (JSON.parse(getCookie('previousQuestion')) == [num0, OP, num1]) {
+						let l = Math.floor(Math.random() * 3) + 1
+						num0 = Array.from({length: l}, (_, i) => l > 1 && i === 0 ? Math.floor(Math.random()*8)+2 : Math.floor(Math.random()*10));
+						num0.forEach((num, i) => l > 1 && i === 0 ? num1.push(Math.floor(Math.random()*(num-1))+1) : num1.push(Math.floor(Math.random()*(num+1))));
+						num0 = num0.join('')
+						num1 = num1.join('')
+					}
 				} else {
 					num0=getCookie('multiplyNum0')
 					num1=getCookie('multiplyNum1')
