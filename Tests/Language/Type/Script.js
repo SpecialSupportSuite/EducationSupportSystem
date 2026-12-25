@@ -131,7 +131,9 @@ loadFileNames().then(() => {
 				usedNames.splice(0, usedNames.length-1);
 				while (usedNames.includes(name)) {name = fileNames[Math.floor(Math.random() * fileNames.length)]}
 				usedNames = []
-			} else {while (usedNames.includes(name)) {name = fileNames[Math.floor(Math.random() * fileNames.length)]}}
+			} else if (usedNames.length != 0) {
+				while (usedNames.includes(name)) {name = fileNames[Math.floor(Math.random() * fileNames.length)]}
+			}
 			setCookie('question', `${name}`)
 			usedNames.push(name)
 			setCookie('usedNames', JSON.stringify(usedNames))

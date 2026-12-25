@@ -122,12 +122,14 @@ if (getCookie('question') === null) {
 			else {num =Math.floor(Math.random()*9)+19}
 		}
 		usedNums = []
-	} else {while (usedNums.includes(num)) {
-		let num = Math.floor(Math.random()*4)+1
-		if (num === 1) {num =Math.floor(Math.random()*10)}
-		else if (num === 3) {num =Math.floor(Math.random()*9)+10}
-		else {num =Math.floor(Math.random()*9)+19}
-	}}
+	} else if (usedNums.length != 0) {
+		while (usedNums.includes(num)) {
+			let num = Math.floor(Math.random()*4)+1
+			if (num === 1) {num =Math.floor(Math.random()*10)}
+			else if (num === 3) {num =Math.floor(Math.random()*9)+10}
+			else {num =Math.floor(Math.random()*9)+19}
+		}
+	}
 	setCookie('question', `${nums[num]}`)
 	usedNums.push(num)
 	setCookie('usedNums', JSON.stringify(usedNums))
